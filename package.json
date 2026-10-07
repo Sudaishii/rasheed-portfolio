@@ -1,0 +1,20 @@
+{
+  "name": "rasheed-portfolio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "npm run build && node --test tests/*.test.mjs src/*.test.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  },
+  "dependencies": {
+    "lucide": "^1.48.0",
+    "simple-icons": "^16.32.0"
+  }
+}

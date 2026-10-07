@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /><title>Hero layout check</title></head>
+  <body>
+    <iframe id="site" src="/" style="width: 1102px; height: 720px; border: 0"></iframe>
+    <output id="result">waiting</output>
+    <script>
+      const frame = document.querySelector('#site')
+      const result = document.querySelector('#result')
+
+      frame.addEventListener('load', () => {
+        const doc = frame.contentDocument
+        const hero = doc.querySelector('.home-window').getBoundingClientRect()
+        const cta = doc.querySelector('.home-window .text-link').getBoundingClientRect()
+        const tools = doc.querySelector('.tools-window').getBoundingClientRect()
+        const heading = doc.querySelector('#home-heading').getBoundingClientRect()
+        const viewportWidth = frame.contentWindow.innerWidth
+        const failures = []
+
+        if (cta.bottom > hero.bottom) failures.push('CTA overflows the hero window')
+        if (cta.bottom > tools.top) failures.push('CTA overlaps the tools window')
+        if (heading.right > viewportWidth) failures.push('Heading overflows horizontally')
+        const agriScreenshot = doc.querySelector('.preview--agri img[src="/projects/agrimarket.png"]')
+        if (!agriScreenshot) failures.push('AgriMarket screenshot is missing')
+        const screenshotFrame = doc.querySelector('.preview--screenshot')
+        if (screenshotFrame && parseFloat(frame.contentWindow.getComputedStyle(screenshotFrame).borderRadius) < 8) failures.push('Project screenshot frame is not rounded')
+
+        result.textContent = failures.length ? `FAIL: ${failures.join('; ')}` : 'PASS'
+        document.title = result.textContent
+      })
+    </script>
+  </body>
+</html>
